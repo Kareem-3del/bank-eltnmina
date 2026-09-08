@@ -1254,3 +1254,220 @@
         height: auto;
     } */
 }
+/* =====================================================================
+   Housing support program: down payment + monthly support panels
+   ===================================================================== */
+.hs-support {
+    display: grid;
+    grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.hs-panel {
+    min-width: 0;
+}
+
+.hs-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #00A99D;
+    color: #fff;
+}
+
+.hs-panel__head h3 {
+    font-weight: 700;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.4;
+    color: #fff;
+}
+
+.hs-panel__icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.hs-panel__sub {
+    text-align: center;
+    padding: 10px 12px;
+    font-weight: 400;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: var(--text-color);
+}
+
+/* Down payment cards */
+.hs-advance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.hs-advance__card {
+    background: #E3EDEC;
+    padding: clamp(20px, 3vw, 36px) 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 210px;
+    justify-content: center;
+}
+
+.hs-advance__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    color: #00A99D;
+    white-space: nowrap;
+}
+
+.hs-advance__value .riyal {
+    width: 0.8em;
+    height: 0.8em;
+    margin-inline-end: 0;
+}
+
+.hs-advance__note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.hs-advance__note strong {
+    font-weight: 700;
+    color: #1F4747;
+}
+
+.hs-advance__note .riyal {
+    width: 0.75em;
+    height: 0.75em;
+}
+
+/* Monthly support tier table */
+.hs-tiers {
+    width: 100%;
+}
+
+.hs-tiers__caption {
+    background: #DCE9E8;
+    text-align: center;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.hs-tiers__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.hs-tiers__row>div {
+    padding: 4px 8px;
+    text-align: center;
+    border-inline-start: 1px solid #fff;
+}
+
+.hs-tiers__row>div:first-child {
+    border-inline-start: 0;
+}
+
+.hs-tiers__row--head {
+    background: #00A99D;
+    color: #fff;
+    font-weight: 700;
+}
+
+.hs-tiers__row--head>div {
+    padding: 8px 8px;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hs-tiers__row--head span {
+    font-weight: 400;
+    font-size: 12px;
+}
+
+/* caption + head are the first two children, so data rows start at 3 */
+.hs-tiers__row:not(.hs-tiers__row--head):nth-child(odd) {
+    background: #fff;
+}
+
+.hs-tiers__row:not(.hs-tiers__row--head):nth-child(even) {
+    background: #E4EEED;
+}
+
+/* Support table: grouped header (products offered by the fund) */
+.support-table .t-row.t-head--grouped>div:nth-child(1),
+.support-table .t-row.t-head--grouped>div:nth-child(2) {
+    grid-row: span 2;
+    display: flex;
+    align-items: center;
+}
+
+.support-table .t-row.t-head--grouped>div:nth-child(1) {
+    justify-content: center;
+}
+
+.support-table .t-row.t-head--grouped>.t-head__group {
+    grid-column: span 6;
+    text-align: center;
+    padding-block: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.support-table .t-row.t-head--grouped>.t-head__col {
+    grid-column: span 2;
+    text-align: center;
+    padding-block: 10px;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+/* Housing products (pentagon) */
+.hs-products {
+    padding-top: 0;
+}
+
+.hs-products .content-img {
+    margin-top: clamp(16px, 3vw, 40px);
+}
+
+.hs-products .content-img img {
+    max-width: min(100%, 860px);
+}
+
+@media (max-width: 900px) {
+    .hs-support {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hs-advance {
+        grid-template-columns: 1fr;
+    }
+
+    .hs-advance__card {
+        min-height: 0;
+    }
+
+    .hs-tiers__row,
+    .hs-tiers__caption {
+        font-size: 12px;
+    }
+}
